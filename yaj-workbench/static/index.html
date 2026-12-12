@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#162B4D">
+<title>宜爱家 · 唯品会家纺工作台</title>
+<link rel="stylesheet" href="/static/style.css?v=20261209-logo1">
+<link rel="stylesheet" href="/static/word-rules.css?v=20261212-2">
+</head>
+<body>
+<div class="app" id="appRoot">
+  <aside class="side" id="sideNav">
+    <div class="brandbox">
+      <div>
+        <div class="bname">宜爱家</div>
+        <div class="bsub">唯品会家纺工作台</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a class="navi active" data-view="dash"><span class="dot"></span>概览</a>
+      <a class="navi" data-view="sources"><span class="dot"></span>货源链接</a>
+      <a class="navi" data-view="new"><span class="dot"></span>新建商品</a>
+      <a class="navi" data-view="lib"><span class="dot"></span>商品库</a>
+      <a class="navi" data-view="design"><span class="dot"></span>AI 完整设计</a>
+      <a class="navi" data-view="imgcheck"><span class="dot"></span>违禁词查图</a>
+      <a class="navi" data-view="rules" href="#rules"><span class="dot"></span>违禁词管理</a>
+      <a class="navi" data-view="export"><span class="dot"></span>导出上架表</a>
+      <a class="navi" data-view="settings"><span class="dot"></span>设置</a>
+    </nav>
+
+    <div class="sidefoot">
+      <div class="sf-line">编码规则</div>
+      <div class="sf-rule">款号 YAJ-RY-1</div>
+      <div class="sf-rule">条码 YAJ2611100001</div>
+      <div class="sf-rule">货号 YAJ-RY-1-FGYT</div>
+    </div>
+  </aside>
+  <button type="button" class="side-toggle" id="btnToggleSide" aria-label="收起导航栏" aria-expanded="true" title="收起导航栏">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="10 3.5 5.5 8 10 12.5"></polyline>
+    </svg>
+  </button>
+  <script>try{if(localStorage.getItem('yaj_side_collapsed')==='1'){var a=document.getElementById('appRoot');if(a)a.classList.add('side-collapsed');}}catch(e){}</script>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="vtitle">概览</h1>
+        <p id="vsub" class="vsub">唯品会家纺上架前的编码、出图、导表一条龙</p>
+      </div>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+
+    <!-- ============ 概览 ============ -->
+    <section class="view active" id="view-dash">
+      <div class="stats" id="stats"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">快速开始</div>
+          <div class="quick">
+            <button class="qbtn" data-go="new"><b>1</b><span>新建商品<em>录款号、花色、成本价</em></span></button>
+            <button class="qbtn" data-go="design"><b>2</b><span>AI 完整设计<em>上传商品素材，自动完成套图</em></span></button>
+            <button class="qbtn" data-go="export"><b>3</b><span>导出上架表<em>写进唯品会模板 .xls</em></span></button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h">上架表模板</div>
+          <div class="tplbox">
+            <div class="tplname" id="tplName">读取中…</div>
+            <div class="tplmeta" id="tplMeta"></div>
+            <button class="btn" id="btnOpenTplDir">打开模板目录</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card storage-card" id="dashStorageCard">
+        <div class="card-h">服务器存储监测 <span class="storage-badge ok" id="dashStorageBadge">读取中…</span></div>
+        <div id="dashStorageBody"><div class="hint">正在检测服务器磁盘容量与可存图量…</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">最近商品 <span class="card-h-a" data-go="lib">全部 →</span></div>
+        <div id="recent"></div>
+      </div>
+    </section>
+
+    <!-- ============ 货源链接 ============ -->
+    <section class="view" id="view-sources">
+      <div class="source-platforms">
+        <a class="card source-platform" href="https://www.zhaojiafang.com/" target="_blank" rel="noopener noreferrer"><b>找家纺</b><span>zhaojiafang.com</span><em>打开平台 ↗</em></a>
+        <a class="card source-platform" href="https://www.zhaoyuantou.com/" target="_blank" rel="noopener noreferrer"><b>找源头</b><span>zhaoyuantou.com</span><em>打开平台 ↗</em></a>
+        <a class="card source-platform" href="https://www.91jf.com/" target="_blank" rel="noopener noreferrer"><b>91家纺</b><span>91jf.com</span><em>打开平台 ↗</em></a>
+      </div>
+      <div class="card">
+        <div class="card-h">保存商品链接<span class="card-sub">统一收藏，自动按平台分组</span></div>
+        <div class="form">
+          <div class="field"><label for="sl_urls">商品链接（每行一条）</label>
+            <textarea id="sl_urls" class="input" rows="4" maxlength="20000" placeholder="粘贴找家纺、找源头或 91家纺商品链接，每行一条"></textarea></div>
+          <div class="source-save-row"><button class="btn btn-primary" id="btnSaveSourceLinks" type="button">保存全部链接</button><span class="hint">重复链接自动合并。三平台商品均可填入新建商品的识别框。</span></div>
+          <div class="source-links-status hint" id="sl_status" role="status" aria-live="polite">链接保存后，可随时打开或复制。</div>
+        </div>
+      </div>
+      <div class="source-links-heading"><b>已保存的链接 <span id="sl_count">0</span></b><button class="btn btn-ghost" id="btnRefreshSourceLinks" type="button">刷新列表</button></div>
+      <div id="sl_groups" aria-live="polite"><div class="card empty">正在读取链接…</div></div>
+    </section>
+
+    <!-- ============ 新建商品 ============ -->
+    <section class="view" id="view-new">
+      <div class="split-2">
+        <div class="col-main">
+          <div class="card">
+            <div class="card-h source-import-heading">0 · 粘贴商品链接<button class="btn btn-ghost" data-go="sources" type="button">已保存的货源链接 →</button></div>
+            <div class="hint source-import-hint">找家纺、找源头、91家纺使用同一输入框。识别到的资料先预览，再由你确认填入。</div>
+            <div class="srcrow">
+              <input id="srcUrl" class="input" placeholder="粘贴找家纺 / 找源头 / 91家纺商品链接">
+              <label class="srctog" title="仅在平台提供库存信息时过滤已知缺货的花色/尺码"><input type="checkbox" id="srcOnlyStock" checked> 过滤已知缺货</label>
+              <button class="btn btn-primary" id="btnSrcFetch">识别</button>
+            </div>
+            <div class="source-login-first" id="srcLoginFirst" hidden>
+              <div><b>找家纺先登录再获取</b><span class="hint">请在同一浏览器登录找家纺。登录后的商品页资料通过浏览器采集器带回工作台，账号密码不会提交到宜爱家。</span></div>
+              <div class="source-login-actions"><button class="btn btn-ghost" id="btnZjfLogin" type="button">打开找家纺登录 ↗</button><button class="btn btn-ghost" id="btnZjfCollector" type="button">查看登录后采集</button></div>
+            </div>
+            <div class="source-import-status"><div class="hint" id="srcMsg" role="status" aria-live="polite">支持三平台商品链接；找源头也支持直接粘商品 ID。价格或库存未获取时会明确提示。</div><a class="btn btn-ghost" id="srcOpenOriginal" target="_blank" rel="noopener noreferrer" hidden>打开原页 ↗</a></div>
+            <div class="source-html-fallback" id="srcHtmlFallback" hidden><span class="hint">找家纺要求验证时，先打开原页完成验证，在浏览器中另存为 HTML，再导入识别。</span><label class="btn btn-ghost" for="srcSavedPage">导入已保存网页</label><input id="srcSavedPage" type="file" accept=".html,.htm,text/html" hidden></div>
+            <details class="source-browser-collector" id="srcBrowserCollector">
+              <summary>找家纺登录后采集</summary>
+              <div class="source-collector-actions"><a class="btn btn-ghost" href="/api/source/collector/download" download="宜爱家找家纺采集器.zip">下载浏览器采集器</a><a class="btn btn-ghost" href="https://www.zhaojiafang.com/" target="_blank" rel="noopener noreferrer">打开找家纺登录 ↗</a></div>
+              <ol class="hint source-collector-steps">
+                <li>解压下载文件。在 Chrome 的 <code>chrome://extensions</code> 或 Edge 的 <code>edge://extensions</code> 打开开发者模式，加载解压后的 <code>yaj-source-collector</code> 文件夹。</li>
+                <li>在同一浏览器登录找家纺，打开商品详情页并完成页面要求的验证。</li>
+                <li>点击浏览器扩展图标，选择「采集到宜爱家」，回到工作台预览并填入商品资料。</li>
+              </ol>
+            </details>
+
+            <div id="srcResult" hidden>
+              <div class="srcmeta" id="srcMeta"></div>
+              <div class="source-import-warnings hint" id="srcWarnings" hidden></div>
+
+              <div class="srcgroup">
+                <div class="srclabel">花色（自定义颜色）<span id="srcColorCnt" class="srcnt"></span>
+                  <a class="srclnk" id="srcColorAll">全选</a><a class="srclnk" id="srcColorNone">清空</a></div>
+                <div class="chips" id="srcColors"></div>
+              </div>
+
+              <div class="srcgroup">
+                <div class="srclabel">尺码（自定义尺码）<span id="srcSpecCnt" class="srcnt"></span>
+                  <a class="srclnk" id="srcSpecAll">全选</a><a class="srclnk" id="srcSpecNone">清空</a></div>
+                <div class="chips" id="srcSpecs"></div>
+              </div>
+
+              <div class="srcgroup">
+                <div class="srclabel">图片（主图 / 详情图）</div>
+                <div class="hint" style="margin:0">也可直接前往「AI 完整设计」上传产品原图和供应商详情图，无需先保存商品。</div>
+              </div>
+
+              <div class="srcfoot">
+                <span class="hint" id="srcRows"></span>
+                <button class="btn btn-primary" id="btnSrcApply">填入表单</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">1 · 供货商与商品信息</div>
+            <div class="form">
+              <div class="field">
+                <label>供货商</label>
+                <div class="inline">
+                  <select id="f_supplier" class="input"></select>
+                  <button class="btn" id="btnAddSupplier" type="button">+ 新增供货商</button>
+                  <button class="btn btn-danger-ghost" id="btnDelSupplier" type="button" title="删除当前选中的供货商">删除</button>
+                </div>
+                <div class="hint" id="supplierHint">款号用供货商简称自动生成，如「如一」→ RY</div>
+              </div>
+
+              <div class="field">
+                <label>商品名称 <i>*</i></label>
+                <input id="f_name" class="input" placeholder="例：羽丝绒枕头枕芯一对装 柔软回弹">
+                <div class="hint">最多 30 个汉字，不要带颜色。按已启用的自定义词和内置规则自动处理。</div>
+              </div>
+
+              <div class="grid2-m">
+                <div class="field"><label>副标题</label><input id="f_subtitle" class="input" value="不易褪色不易起球" placeholder="不易褪色不易起球"></div>
+                <div class="field"><label>商品类目 <i>*</i></label>
+                  <input id="f_category" class="input" list="catList" placeholder="床上套件 / 被芯 / 枕头 / 床垫/床褥">
+                  <datalist id="catList"></datalist>
+                  <div class="hint" id="catPath"></div>
+                </div>
+              </div>
+
+              <div class="hint" style="margin-top:-2px">只填上架表里有的字段：款号 / 货号 / 条形码 / 花色 / 规格 / 成本价由系统按规则生成。</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">2 · 花色与规格（一行 = 一个条码）
+              <span class="card-h-a" id="btnCartesian">按花色×规格批量生成</span>
+            </div>
+            <div class="cartbox" id="cartBox" style="display:none">
+              <div class="field"><label>花色（每行一个）</label>
+                <textarea id="cart_colors" class="input" rows="3" placeholder="复古樱桃&#10;奶油米白&#10;雾霾蓝"></textarea></div>
+              <div class="field"><label>规格（每行一个，单规格留空即可）</label>
+                <textarea id="cart_specs" class="input" rows="3" placeholder="1.5m床&#10;1.8m床"></textarea></div>
+              <div class="field"><label>统一成本价</label><input id="cart_cost" class="input num" type="number" placeholder="51"></div>
+              <button class="btn btn-primary" id="btnDoCartesian">生成明细</button>
+            </div>
+            <div class="tablewrap"><table class="table" id="skuTable">
+              <thead><tr><th style="width:26%">自定义颜色</th><th style="width:22%">自定义尺码</th><th style="width:12%">成本价</th>
+              <th style="width:11%">唯品价</th><th style="width:11%">活动价</th><th style="width:10%">净利润</th><th style="width:10%">市场价</th><th style="width:4%"></th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+            <button class="btn btn-ghost" id="btnAddSku">+ 加一行</button>
+          </div>
+        </div>
+
+        <div class="col-side">
+          <div class="card sticky">
+            <div class="card-h">编码预览</div>
+            <div class="codeprev">
+              <div class="cp-row"><span>款号</span><b id="pv_style">YAJ—</b></div>
+              <div class="cp-row"><span>货号</span><b id="pv_item">—</b></div>
+              <div class="cp-row"><span>条码</span><b id="pv_barcode">—</b></div>
+            </div>
+            <div class="divider"></div>
+            <div class="card-h">价格核算</div>
+            <div class="calc" id="calcBox">
+              <div class="hint">填成本价就自动算，口径与上架表公式一致：唯品价 = 成本 × 2，活动价 = 唯品价 × 0.79，净利润 = 活动价 × 0.7 − 成本，市场价 = ROUND(唯品价 ÷ 0.6, 0)</div>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btnSaveProduct">保存商品</button>
+            <button class="btn" id="btnEditFullDesign" type="button" hidden>查看素材与设计</button>
+            <div class="hint center" id="saveMsg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 商品库 ============ -->
+    <section class="view" id="view-lib">
+      <div class="card">
+        <div class="card-h">全部商品 <span class="card-h-a" id="libCount"></span></div>
+        <div id="libTable"></div>
+      </div>
+    </section>
+
+    <!-- ============ 统一设计工作区 ============ -->
+    <section class="view" id="view-design">
+      <div class="storage-banner" id="designStorageBar">
+        <div class="storage-banner-main" id="designStorageBody"><span class="hint">正在监测服务器存储空间…</span></div>
+        <div class="storage-banner-actions">
+          <button class="btn btn-ghost" id="btnRefreshDesignStorage" type="button">刷新</button>
+          <button class="btn" id="btnManageDesignStorage" type="button">存储与清理</button>
+        </div>
+      </div>
+      <div class="card design-start">
+        <div class="card-h">AI 完整设计<span class="card-sub">自动理解商品、策划内容与排版，无需填写提示词</span></div>
+        <div class="design-start-grid">
+          <div class="field"><label for="de_mode">本次设计</label><select id="de_mode" class="input"><option value="full">完整套图 · 5 张满幅主图 + 详情页合规直出</option><option value="main">仅设计 5 张满幅主图</option><option value="detail">仅处理详情页（违禁词检查与修图）</option></select></div>
+          <div class="field"><label for="de_output_count">详情输出方式</label><select id="de_output_count" class="input"><option value="0" selected>按原详情图逐张输出（推荐）</option><option value="5">合并为 5 张</option><option value="4">合并为 4 张</option><option value="3">合并为 3 张</option></select></div>
+        </div>
+        <div class="design-materials">
+          <div class="design-materials-heading"><b>商品素材</b><div class="design-materials-actions"><button class="btn btn-ghost" id="btnClearDesignAssets" type="button" hidden>清空素材</button><button class="btn btn-ghost" id="btnRefreshDesignAssets" type="button">刷新素材</button></div></div>
+          <div class="upgrid" id="de_uploads">
+            <div><label class="up" data-kind="main"><b>上传产品原图</b><span>实拍产品或场景，支持多张</span><input type="file" multiple accept="image/*" aria-label="上传产品原图"></label><div class="design-material-list" id="de_main_assets"></div></div>
+            <div><label class="up" data-kind="detail"><b>上传供应商详情图</b><span>细节、规格与洗护信息，支持多张</span><input type="file" multiple accept="image/*" aria-label="上传供应商详情图"></label><div class="design-material-list" id="de_detail_assets"></div></div>
+          </div>
+          <div class="hint design-material-status" id="de_asset_status" role="status" aria-live="polite">无需保存商品，直接上传产品原图或供应商详情图即可开始 AI 完整设计。</div>
+          <details class="design-archived" id="de_archived_panel" hidden><summary>查看已移除的素材</summary><div id="de_archived_assets" class="design-archived-list"></div></details>
+        </div>
+        <details class="design-advanced"><summary>高级要求（可选）</summary><div class="field"><label for="de_advanced">补充偏好</label><textarea id="de_advanced" class="input" rows="2" maxlength="1500" placeholder="可留空，例如：偏奶油风、背景简洁。系统仍以原图和已确认商品信息为准。"></textarea></div></details>
+        <label class="storage-check" style="margin-top:10px"><input type="checkbox" id="de_strip_logo" checked> <span>自动去除主图原图与详情页左上角的品牌 Logo（仅对检测到品牌角标/水印的图片局部无痕消除，绝不误删卖点标题）</span></label>
+        <div class="design-toolbar"><button class="btn btn-primary btn-lg" id="btnStartDesign" type="button">开始 AI 完整设计</button><span class="hint">原始素材保留。设计完成后可逐项调整，文字修改与重新拼接不调用生图模型。</span></div>
+        <div id="de_submit_status" class="design-notice" role="status" aria-live="polite" hidden></div><button class="btn" id="btnRetryDesignSubmit" type="button" hidden>重试本次提交</button>
+      </div>
+      <div class="card design-history-bar"><div class="field"><label for="de_history">设计历史</label><select id="de_history" class="input"><option value="">尚无设计任务</option></select></div><button class="btn" id="btnRefreshDesign" type="button">刷新进度</button></div>
+      <div class="card" id="de_run_panel" hidden>
+        <div class="design-run-heading"><div><b id="de_run_title">设计进度</b><div class="hint" id="de_run_meta"></div></div><span class="design-state" id="de_run_state"></span></div>
+        <div class="design-progress"><div id="de_progress_fill"></div></div><div class="hint" id="de_progress_text" role="status" aria-live="polite"></div>
+        <div id="de_run_issues"></div>
+        <div id="de_resume_actions" class="design-toolbar" hidden><button class="btn btn-primary" id="btnResumeDesign" type="button">继续未完成项目</button><span class="hint">保留已完成图片，尚未生成的项目会继续调用模型。状态未知的调用不会自动重试。</span></div>
+        <details class="design-summary"><summary>商品画像、视觉风格与检查结果</summary><div id="de_profile"></div></details>
+      </div>
+      <div class="design-section-heading"><h2>五张满幅主图</h2><span id="de_main_count" class="hint">等待开始</span></div><div id="de_main_items" class="design-items"></div>
+      <div class="design-section-heading"><h2 id="de_detail_heading">详情页设计</h2><span id="de_detail_count" class="hint">等待开始</span></div><div id="de_detail_items" class="design-items design-detail-items"></div>
+      <div class="card design-delivery"><div class="card-h">成品与下载<span class="card-sub">使用当前选中的版本生成</span></div><div class="design-toolbar"><button class="btn" id="btnAssembleDesign" type="button" disabled>重新拼接详情成品</button><span class="hint">修改文案或恢复版本后，可在此重新整理成品。</span></div><div id="de_exports" class="design-export-list"><div class="hint">完成后可下载主图与详情成品 ZIP，并查看完整长图。</div></div></div>
+      <div id="de_item_editor" class="design-editor-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="de_editor_title"><div class="design-editor-box"><div class="card-h"><span id="de_editor_title">编辑文案与样式</span><button class="btn btn-ghost" id="btnCloseDesignEditor" type="button" aria-label="关闭编辑">关闭</button></div><div id="de_editor_preview"></div><div class="form"><div class="field" id="de_edit_ref_wrap" hidden><label>更换此主图所用原图（点选任意角度图，0 费用即时满幅重排）</label><div id="de_edit_ref_grid" class="design-ref-picker"></div></div><div class="field"><label for="de_edit_title">标题</label><input id="de_edit_title" class="input" maxlength="120"></div><div class="field"><label for="de_edit_subtitle">副标题</label><input id="de_edit_subtitle" class="input" maxlength="200"></div><div class="field"><label for="de_edit_body">正文</label><textarea id="de_edit_body" class="input" rows="4" maxlength="3000"></textarea></div><div class="grid2-m"><div class="field"><label for="de_edit_title_font">标题字体</label><select id="de_edit_title_font" class="input"><option value="sans_bold">黑体 · 粗体</option><option value="sans">黑体 · 常规</option><option value="serif_bold">宋体 · 粗体</option><option value="serif">宋体 · 常规</option><option value="wenquanyi">文泉驿正黑</option></select></div><div class="field"><label for="de_edit_sub_font">正文字体</label><select id="de_edit_sub_font" class="input"><option value="sans">黑体 · 常规</option><option value="sans_bold">黑体 · 粗体</option><option value="serif">宋体 · 常规</option><option value="serif_bold">宋体 · 粗体</option><option value="wenquanyi">文泉驿正黑</option></select></div><div class="field"><label for="de_edit_title_color">标题颜色</label><input id="de_edit_title_color" class="input" type="color" value="#30271f"></div><div class="field"><label for="de_edit_sub_color">正文颜色</label><input id="de_edit_sub_color" class="input" type="color" value="#6b6055"></div></div><div class="hint">保存后会生成新的版本，保留原版本；不会重新调用付费生图模型。</div><div id="de_editor_status" class="hint" role="status"></div><button class="btn btn-primary" id="btnSaveDesignItem" type="button">保存并更新预览</button></div></div></div>
+    </section>
+
+    <!-- 违禁词管理 -->
+    <section class="view" id="view-rules">
+      <div class="wr-tools">
+        <form class="card" id="wr_editor">
+          <div class="card-h">
+            <span id="wr_title">新增违禁词</span>
+            <span class="card-sub" id="wr_note">每行一个，可批量粘贴</span>
+          </div>
+          <label class="wr-label" for="wr_words">违禁词</label>
+          <textarea class="input" id="wr_words" rows="2" required placeholder="例如：云感系列&#10;在这里换行输入下一个词"></textarea>
+          <div class="wr-line wr-mode" role="radiogroup" aria-label="处理方式">
+            <label><input type="radio" name="wr_mode" id="wr_auto" value="auto" checked>自动删除或替换</label>
+            <label><input type="radio" name="wr_mode" id="wr_review_only" value="review" aria-describedby="wr_review_help">仅提醒</label>
+          </div>
+          <div id="wr_auto_fields">
+            <label class="wr-label" for="wr_replacement">替换为 <span>选填，留空则删除命中的词</span></label>
+            <input class="input" id="wr_replacement" maxlength="80" placeholder="同一批词使用相同替换内容">
+          </div>
+          <div class="hint" id="wr_review_help" hidden>仅提醒人工核实，保留原文。其他自动处理规则仍会生效。</div>
+          <div class="wr-line wr-actions">
+            <span class="hint">按字面匹配，英文忽略大小写，长词优先。</span>
+            <button class="btn" type="button" id="wr_cancel" hidden>取消</button>
+            <button class="btn btn-primary" id="wr_save" disabled>添加并启用</button>
+          </div>
+        </form>
+        <form class="card" id="wr_test">
+          <div class="card-h">
+            <span>文案试测</span>
+            <button class="wr-link" type="button" id="wr_example">填入示例</button>
+          </div>
+          <label class="wr-label" for="wr_sample">测试文案</label>
+          <textarea class="input" id="wr_sample" rows="2" maxlength="2000" required placeholder="粘贴一段商品文案，查看命中词和修改结果"></textarea>
+          <div class="wr-line wr-actions">
+            <span class="hint">使用已保存的规则，不修改商品。</span>
+            <button class="btn btn-ghost" id="wr_check">检测文案</button>
+          </div>
+          <div id="wr_result" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+
+      <div class="card wr-list">
+        <div class="wr-line wr-toolbar">
+          <div class="wr-tabs">
+            <button type="button" aria-pressed="true" id="wr_custom">自定义词 <span></span></button>
+            <button type="button" aria-pressed="false" id="wr_builtin">内置规则 <span></span></button>
+          </div>
+          <div class="wr-line wr-filters">
+            <input class="input" id="wr_search" type="search" placeholder="搜索词、替换内容或核实事项" aria-label="搜索当前词表">
+            <select class="input" id="wr_method" aria-label="筛选处理方式">
+              <option value="">全部方式</option><option value="review">仅提醒</option>
+              <option value="remove">删除命中词</option><option value="replace">替换命中词</option>
+            </select>
+            <select class="input" id="wr_filter" aria-label="启用状态">
+              <option value="">全部状态</option><option value="on">已启用</option><option value="off">已停用</option>
+            </select>
+            <button class="btn" type="button" id="wr_refresh">刷新</button>
+          </div>
+        </div>
+        <div class="hint" id="wr_summary" role="status">正在加载词表…</div>
+        <div id="wr_error" role="alert" hidden></div>
+        <div id="wr_rows"></div>
+        <div class="wr-line wr-pager" id="wr_pager" hidden>
+          <span class="hint" id="wr_page"></span>
+          <button class="btn" type="button" id="wr_prev">上一页</button>
+          <button class="btn" type="button" id="wr_next">下一页</button>
+        </div>
+      </div>
+      <p class="hint wr-caption">自动处理时，先应用自定义词，再应用内置规则。「100%棉」「100%聚酯纤维」等成分标注受保护。规则更新后，已保存的商品和历史查图结果保持原样。</p>
+    </section>
+
+    <!-- ============ 违禁词查图（已做好原图合规检测与原版输出） ============ -->
+    <section class="view" id="view-imgcheck">
+      <div class="card">
+        <div class="card-h">已做好图片 · 违禁词检查与原版输出<span class="card-sub">无违禁词原文件零损直出（0 元）· 命中违禁词精准局部修正</span></div>
+        <div class="ic-upload-grid">
+          <div class="ic-up-col">
+            <label class="up" id="ic_drop_main"><b>上传已做好的主图</b><span>支持批量多选或拖拽（JPG / PNG / WebP）</span><input type="file" id="ic_main_input" multiple accept="image/*"></label>
+            <div class="ic-queue-head"><span id="ic_main_count" class="hint">未选择主图</span><button class="btn btn-ghost" id="btnIcClearMain" type="button" hidden>清空主图</button></div>
+            <div class="ic-queue-list" id="ic_main_queue"></div>
+          </div>
+          <div class="ic-up-col">
+            <label class="up" id="ic_drop_detail"><b>上传已做好的详情页</b><span>支持批量多选或拖拽，按原文件名顺序输出</span><input type="file" id="ic_detail_input" multiple accept="image/*"></label>
+            <div class="ic-queue-head"><span id="ic_detail_count" class="hint">未选择详情页</span><button class="btn btn-ghost" id="btnIcClearDetail" type="button" hidden>清空详情页</button></div>
+            <div class="ic-queue-list" id="ic_detail_queue"></div>
+          </div>
+        </div>
+        <div class="ic-options-row">
+          <div class="field" style="flex:1;min-width:260px">
+            <label for="ic_strategy">违禁词处理方式</label>
+            <select id="ic_strategy" class="input">
+              <option value="auto_ai" selected>查违禁词并自动修正 · 无违禁词原版直出（优先千问 AI 局部改字，仅命中图约 ¥0.20/张）</option>
+              <option value="auto_local">查违禁词并自动修正 · 纯本地无痕修补（0 元免费，无违禁词原版直出）</option>
+              <option value="scan_only">仅扫描已启用的违禁词，不修改图片（0 元极速体检，全部原版输出）</option>
+            </select>
+          </div>
+          <div class="field" style="width:240px;max-width:100%">
+            <label for="ic_title">批次备注（可选）</label>
+            <input id="ic_title" class="input" maxlength="60" placeholder="例：提花毯主图+详情核查">
+          </div>
+        </div>
+        <label class="storage-check" style="margin-top:12px"><input type="checkbox" id="ic_remove_logo" checked> <span>自动去除上传主图与详情页左上角的品牌 Logo 后再输出原版（平滑背景 0 元无痕消除，绝不误删卖点大标题）</span></label>
+        <div class="design-toolbar">
+          <button class="btn btn-primary btn-lg" id="btnStartImgCheck" type="button">开始检查并输出原版</button>
+          <span class="hint" id="ic_start_hint">可只传一套主图、只传一套详情页，或两套一起检查；无违禁词图片字节级原版直出，绝不改尺寸、不降画质。</span>
+        </div>
+        <div class="wr-line" style="margin-top:12px">
+          <button type="button" class="btn btn-ghost" data-go="rules">违禁词管理</button>
+          <span class="hint" id="ic_rule_count">可添加自定义词、调整替换方式和试测文案</span>
+        </div>
+        <details class="design-advanced ic-rules-box" id="ic_rules_details">
+          <summary>查看当前启用的违禁词示例</summary>
+          <div id="ic_rules_body" class="ic-rules-body"><span class="hint">读取规则中…</span></div>
+        </details>
+      </div>
+
+      <div class="card design-history-bar">
+        <div class="field"><label for="ic_history">查图历史记录</label><select id="ic_history" class="input"><option value="">尚无查图记录</option></select></div>
+        <button class="btn" id="btnRefreshImgCheck" type="button">刷新状态</button>
+        <button class="btn btn-danger-ghost" id="btnDeleteImgCheck" type="button" hidden>删除此记录</button>
+      </div>
+
+      <div class="card" id="ic_run_panel" hidden>
+        <div class="design-run-heading">
+          <div><b id="ic_run_title">检查进度</b><div class="hint" id="ic_run_meta"></div></div>
+          <span class="design-state" id="ic_run_state"></span>
+        </div>
+        <div class="design-progress"><div id="ic_progress_fill"></div></div>
+        <div class="hint" id="ic_progress_text" role="status" aria-live="polite"></div>
+        <div class="ic-summary-bar" id="ic_summary_bar"></div>
+        <div class="ic-download-bar" id="ic_download_bar" hidden></div>
+      </div>
+
+      <div class="design-section-heading" id="ic_items_heading" hidden>
+        <h2>逐张违禁词检查与原版输出</h2>
+        <span class="hint" id="ic_items_count"></span>
+      </div>
+      <div id="ic_items" class="design-items"></div>
+    </section>
+
+    <!-- ============ 导出 ============ -->
+    <section class="view" id="view-export">
+      <div class="card">
+        <div class="card-h">选择要导出的商品</div>
+        <div class="inline" style="margin-bottom:14px">
+          <button class="btn btn-ghost" id="btnPickAll">全选</button>
+          <button class="btn btn-ghost" id="btnPickNone">全不选</button>
+        </div>
+        <div id="exportList"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">文案合规体检<button type="button" class="wr-link" data-go="rules">违禁词管理</button></div>
+        <div class="btnrow">
+          <button class="btn" id="btnAudit">体检全库</button>
+          <button class="btn" id="btnCleanAll">一键净化全部商品</button>
+        </div>
+        <div id="auditResult" class="result"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">生成<span class="card-sub">按需生成商品资料表或定价清单表，每次只下载本次生成的成品表</span></div>
+        <div class="btnrow">
+          <button class="btn btn-primary btn-lg" id="btnExport">生成商品资料表</button>
+          <button class="btn btn-lg" id="btnExportPricing">生成定价清单表</button>
+        </div>
+        <div class="hint" style="margin-top:10px">定价清单：条形码 / 销售价 / 扣点 / 币种 / 市场价，扣点币种默认 30 / CNY</div>
+        <div id="exportResult" class="result"></div>
+      </div>
+    </section>
+
+    <!-- ============ 设置 ============ -->
+    <section class="view" id="view-settings">
+      <div class="split-2">
+        <div class="col-main">
+          <div class="card">
+            <div class="card-h">品牌</div>
+            <div class="form">
+              <div class="grid3-m">
+                <div class="field"><label>品牌名称</label><input id="s_brand" class="input"></div>
+                <div class="field"><label>编码前缀</label><input id="s_prefix" class="input"></div>
+                <div class="field"><label>品牌口号</label><input id="s_slogan" class="input"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">定价规则<span class="card-sub">与上架表「商品资料」公式一致 · 净利已扣平台 30% 扣点</span></div>
+            <div class="form">
+              <div class="grid3-m">
+                <div class="field"><label>唯品价 = 成本 ×</label><input id="s_mult" class="input num" type="number" step="0.01"></div>
+                <div class="field"><label>活动价 = 唯品价 ×</label><input id="s_activity" class="input num" type="number" step="0.01"></div>
+                <div class="field"><label>净利润 = 活动价 ×<span style="opacity:.55;font-weight:400"> − 成本</span></label><input id="s_net" class="input num" type="number" step="0.01" title="0.7 = 扣掉平台 30% 扣点"></div>
+              </div>
+              <div class="grid3-m">
+                <div class="field"><label>市场价 = 唯品价 ÷</label><input id="s_discount" class="input num" type="number" step="0.01"></div>
+                <div class="field"><label>默认单件重量（kg）</label><input id="s_wt" class="input num" type="number" step="0.01" placeholder="0.5"></div>
+              </div>
+              <div class="field"><label>默认带包装尺寸（表单里没有这几项，导出时统一填）</label>
+                <div class="grid4-m">
+                  <input id="s_pl" class="input num" type="number" placeholder="长 mm">
+                  <input id="s_pw" class="input num" type="number" placeholder="宽 mm">
+                  <input id="s_ph" class="input num" type="number" placeholder="高 mm">
+                  <input id="s_pwt" class="input num" type="number" placeholder="重量 g">
+                </div>
+              </div>
+              <div class="grid2-m">
+                <div class="field"><label>定价清单扣点（%）</label>
+                  <input id="s_pdisc" class="input num" type="number" step="1" placeholder="30"></div>
+                <div class="field"><label>定价清单币种</label>
+                  <input id="s_pcur" class="input" placeholder="CNY"></div>
+              </div>
+              <div class="field"><label>市场价取整方式</label>
+                <select id="s_rounding" class="input">
+                  <option value="round">四舍五入（Excel ROUND，与表里公式一致）</option>
+                  <option value="ceil">向上取整（实际折扣绝不高于 6 折）</option>
+                </select>
+              </div>
+              <div class="hint" id="pricePreview"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">生图 API<span class="card-sub">支持千问官方百炼 API 与 OpenAI 兼容网关</span></div>
+            <div class="form">
+              <div class="field"><label>API 地址（千问官方或 OpenAI 兼容，一般以 /v1 结尾）</label>
+                <input id="s_ai_base" class="input" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"></div>
+              <div class="grid2-m">
+                <div class="field"><label>API Key</label>
+                  <input id="s_ai_key" class="input" type="password" placeholder="sk-..." autocomplete="off"></div>
+                <div class="field"><label>模型名</label>
+                  <input id="s_ai_model" class="input" list="aiModelList" placeholder="qwen-image-3.0">
+                  <datalist id="aiModelList"></datalist></div>
+              </div>
+              <div class="airow">
+                <button class="btn" id="btnTestAI" type="button">测试连接</button>
+                <span class="hint" id="aiMsg">只校验地址和 Key，不消耗生图额度</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">视觉理解模型<span class="card-sub">识别全部原始图片，用于商品画像与一致性检查</span></div>
+            <div class="form"><div class="field"><label for="s_vision_base">API 地址</label><input id="s_vision_base" class="input" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"></div><div class="grid2-m"><div class="field"><label for="s_vision_key">API Key</label><input id="s_vision_key" class="input" type="password" autocomplete="off" placeholder="填写有图片理解权限的 Key"></div><div class="field"><label for="s_vision_model">模型名</label><input id="s_vision_model" class="input" list="visionModelList" placeholder="qwen3-vl-plus"><datalist id="visionModelList"></datalist></div></div><div class="field"><label for="s_vision_protocol">接口协议</label><select id="s_vision_protocol" class="input"><option value="chat">Chat Completions</option><option value="responses">Responses</option></select></div><div class="airow"><button class="btn" id="btnTestVision" type="button">测试视觉</button><span class="hint" id="visionMsg">用极小测试图核验图片理解能力</span></div><div class="hint">完整设计需要可读取图片的模型（千问官方推荐 qwen3-vl-plus）。</div></div>
+          </div>
+          <div class="card">
+            <div class="card-h">文案与规划模型<span class="card-sub">策划五张主图、九个详情模块，生成中文文案</span></div>
+            <div class="form">
+              <div class="field"><label>API 地址（千问官方或 OpenAI 兼容，一般以 /v1 结尾）</label>
+                <input id="s_text_base" class="input" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1"></div>
+              <div class="grid2-m">
+                <div class="field"><label>API Key</label>
+                  <input id="s_text_key" class="input" type="password" placeholder="sk-..." autocomplete="off"></div>
+                <div class="field"><label>模型名</label>
+                  <input id="s_text_model" class="input" list="textModelList" placeholder="qwen3.7-plus">
+                  <datalist id="textModelList"></datalist></div>
+              </div>
+              <div class="airow">
+                <button class="btn" id="btnTestText" type="button">测试一下</button>
+                <span class="hint" id="textMsg">会真调一次，只写一小段字，消耗极小</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="storageSettingsCard">
+            <div class="card-h">服务器存储监测与自动清理<span class="storage-badge ok" id="setStorageBadge">检测中…</span></div>
+            <div id="setStorageOverview" class="storage-overview"><div class="hint">正在读取磁盘与成品图占用…</div></div>
+            <div class="divider"></div>
+            <div class="form">
+              <label class="storage-check"><input type="checkbox" id="s_storage_auto" checked> <span>超出存储预警时，自动清理以前做好的旧成品图，预留磁盘空间（后台每 10 分钟及每次出图前后自动监测）</span></label>
+              <div class="grid4-m">
+                <div class="field"><label for="s_storage_warn">预警水位（%）</label><input id="s_storage_warn" class="input num" type="number" min="50" max="95" step="1" placeholder="80"></div>
+                <div class="field"><label for="s_storage_target">清理目标水位（%）</label><input id="s_storage_target" class="input num" type="number" min="30" max="90" step="1" placeholder="70"></div>
+                <div class="field"><label for="s_storage_reserve">最低预留空间（GB）</label><input id="s_storage_reserve" class="input num" type="number" min="1" max="100" step="0.5" placeholder="6"></div>
+                <div class="field"><label for="s_storage_keep">至少保留最近成品（套）</label><input id="s_storage_keep" class="input num" type="number" min="1" max="100" step="1" placeholder="3"></div>
+              </div>
+              <div class="hint">清理顺序：优先无损删除重复旧导出 ZIP 与废弃草稿；仍不足时按时间从最早做好的旧图开始删除，始终保护正在运行中的任务和最近保留套数。修改策略后点击下方「保存设置」生效。</div>
+              <div class="storage-actions">
+                <button class="btn" id="btnCleanStorageCache" type="button">无损清冗余导出与缓存</button>
+                <button class="btn" id="btnCleanStorageOldest" type="button">删旧成品图（保留最近套数）</button>
+                <button class="btn btn-ghost" id="btnRefreshStorage" type="button">刷新监测</button>
+                <span class="hint" id="storageCleanMsg"></span>
+              </div>
+            </div>
+            <details class="design-summary storage-details">
+              <summary>查看历史成品图占用清单与清理记录</summary>
+              <div id="setStorageRuns" class="storage-runs-list"></div>
+              <div id="setStorageLogs" class="storage-logs-list"></div>
+            </details>
+          </div>
+          <div class="card">
+            <div class="card-h">默认值</div>
+            <div class="form">
+              <div class="field"><label>洗涤说明</label><input id="s_wash" class="input"></div>
+              <div class="field"><label>新建商品默认类目</label>
+                <input id="s_cat" class="input" list="catList2" placeholder="床上套件">
+                <datalist id="catList2"></datalist>
+              </div>
+              <button class="btn btn-primary" id="btnSaveSettings">保存设置</button>
+              <span class="hint" id="setMsg"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-side">
+          <div class="card">
+            <div class="card-h">供货商<span class="card-sub" id="supplierCount"></span></div>
+            <div id="supplierList"></div>
+            <button class="btn btn-ghost" id="btnAddSupplier2" type="button">+ 新增供货商</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-h" id="modalTitle">新增供货商</div>
+    <div class="modal-b" id="modalBody"></div>
+    <div class="modal-f">
+      <button class="btn" id="modalCancel">取消</button>
+      <button class="btn btn-primary" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js?v=20261212-2"></script>
+<script src="/static/word-rules.js?v=20261212-2"></script>
+</body>
+</html>
